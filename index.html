@@ -441,8 +441,8 @@
             <input type="text" id="appMcNick" required placeholder="Örn: Oxyi" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0b14] border border-purple-500/25 focus:border-purple-400 focus:outline-none text-sm text-white placeholder:text-zinc-600" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-zinc-300 mb-1.5">Discord Kullanıcı Adı</label>
-            <input type="text" id="appDiscord" required placeholder="Örn: @oxyi" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0b14] border border-purple-500/25 focus:border-purple-400 focus:outline-none text-sm text-white placeholder:text-zinc-600" />
+            <label class="block text-xs font-medium text-zinc-300 mb-1.5">Instagram Kullanıcı Adı</label>
+            <input type="text" id="appInstagram" required placeholder="Örn: @oxyi.mc" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0b14] border border-purple-500/25 focus:border-purple-400 focus:outline-none text-sm text-white placeholder:text-zinc-600" />
           </div>
         </div>
 
@@ -461,8 +461,8 @@
         </div>
 
         <div id="appMediaFieldWrap" class="hidden">
-          <label class="block text-xs font-medium text-purple-300 mb-1.5">Kanal / Profil Linki (YouTube / TikTok)</label>
-          <input type="text" id="appMediaLink" placeholder="https://youtube.com/@kanaliniz" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0b14] border border-purple-500/25 focus:border-purple-400 focus:outline-none text-sm text-white placeholder:text-zinc-600" />
+          <label class="block text-xs font-medium text-purple-300 mb-1.5">Kanal / Profil Linki (YouTube / TikTok / Instagram)</label>
+          <input type="text" id="appMediaLink" placeholder="https://instagram.com/kanaliniz" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0b14] border border-purple-500/25 focus:border-purple-400 focus:outline-none text-sm text-white placeholder:text-zinc-600" />
         </div>
 
         <div>
@@ -585,10 +585,12 @@
     </div>
   </div>
 
-  <!-- MODAL 4: TAM EKRAN ADMİN YÖNETİM PANELİ -->
-  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden flex-col w-screen h-screen bg-[#09080d]/98 backdrop-blur-xl">
-    <div class="w-full h-full flex flex-col overflow-hidden">
-      <div class="px-4 sm:px-8 py-4 border-b border-purple-500/20 bg-[#100d1b] flex flex-wrap items-center justify-between gap-3 shrink-0">
+  <!-- MODAL 4: TAM EKRAN KUTULU ADMİN YÖNETİM PANELİ -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden flex-col w-screen h-screen bg-[#09080d]/98 backdrop-blur-xl overflow-y-auto custom-scroll">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-5">
+
+      <!-- Üst Yönetim Kartı -->
+      <div class="bento-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-purple-600/25 border border-purple-400/40 flex items-center justify-center">
             <svg class="w-5 h-5 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -598,7 +600,7 @@
           </div>
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-white">Zee SMP Admin Paneli</h3>
-            <p class="text-xs text-purple-300/70">Tam ekran yönetim merkezi — yanıt kutusu her zaman temiz açılır.</p>
+            <p class="text-xs text-purple-300/70">Kutulu yönetim görünümü — yanıt kutusu her zaman temiz açılır.</p>
           </div>
         </div>
 
@@ -623,7 +625,8 @@
         </div>
       </div>
 
-      <div class="px-4 sm:px-8 pt-4 pb-3 border-b border-purple-500/10 bg-[#0c0a14] flex items-center gap-2 shrink-0">
+      <!-- Sekme Kutusu -->
+      <div class="bento-card rounded-2xl p-2.5 flex items-center gap-2 w-fit">
         <button
           type="button"
           id="tabBtnTickets"
@@ -642,7 +645,8 @@
         </button>
       </div>
 
-      <div id="adminContentArea" class="flex-1 w-full max-w-6xl mx-auto overflow-y-auto custom-scroll space-y-4 px-4 sm:px-8 py-5"></div>
+      <!-- Kutulu Kayıt Kartları Alanı -->
+      <div id="adminContentArea" class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-8"></div>
     </div>
   </div>
 
@@ -927,7 +931,7 @@
     async function submitApplication(e) {
       e.preventDefault();
       const nick = document.getElementById("appMcNick").value.trim();
-      const discord = document.getElementById("appDiscord").value.trim();
+      const instagram = document.getElementById("appInstagram").value.trim();
       const category = document.getElementById("appCategory").value;
       const age = Number(document.getElementById("appAge").value);
       const mediaLink = document.getElementById("appMediaLink").value.trim();
@@ -937,7 +941,7 @@
       const newApp = {
         id,
         nick,
-        discord,
+        instagram,
         category,
         age,
         mediaLink: category === "Medya" ? mediaLink : "",
@@ -1094,7 +1098,7 @@
     }
 
     // =========================================================================
-    // 5. ADMİN GİRİŞ & YÖNETİM PANELİ
+    // 5. ADMİN GİRİŞ & KUTULU YÖNETİM PANELİ
     // =========================================================================
     function openAdminAccess() {
       if (isAdminAuthenticated()) {
@@ -1150,140 +1154,158 @@
 
       if (currentAdminTab === "tickets") {
         if (!tickets.length) {
-          area.innerHTML = `<div class="p-8 text-center text-sm text-zinc-400">Hiç ticket bulunmuyor.</div>`;
+          area.innerHTML = `<div class="col-span-full bento-card rounded-3xl p-8 text-center text-sm text-zinc-400">Hiç ticket bulunmuyor.</div>`;
           return;
         }
 
         area.innerHTML = tickets.map(t => `
-          <div class="p-4 rounded-2xl bg-[#151122] border border-purple-500/20 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-mono text-xs font-bold text-purple-300">#${escapeHtml(t.id)}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category)}</span>
-                <span class="text-xs text-zinc-300 font-medium">Oyuncu: <strong class="text-white">${escapeHtml(t.nick)}</strong></span>
-                <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(t.createdAt)}</span>
+          <div class="bento-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono text-xs font-bold text-purple-300">#${escapeHtml(t.id)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category)}</span>
+                  <span class="text-xs text-zinc-300 font-medium">Oyuncu: <strong class="text-white">${escapeHtml(t.nick)}</strong></span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getStatusBadgeClass(t.status)}">${escapeHtml(t.status)}</span>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getStatusBadgeClass(t.status)}">${escapeHtml(t.status)}</span>
-            </div>
 
-            <div>
-              <div class="text-sm font-bold text-white">${escapeHtml(t.subject)}</div>
-              <p class="text-xs text-zinc-300 mt-1 whitespace-pre-line">${escapeHtml(t.message)}</p>
-              ${t.reportedPlayer ? `<div class="text-xs text-rose-300 mt-1.5 font-mono">Şikayet Edilen: ${escapeHtml(t.reportedPlayer)} ${t.evidence ? `| Kanıt: ${escapeHtml(t.evidence)}` : ""}</div>` : ""}
-              ${t.location ? `<div class="text-xs text-amber-300 mt-1.5 font-mono">Konum/Bug Yeri: ${escapeHtml(t.location)}</div>` : ""}
+              <div class="p-3.5 rounded-2xl bg-[#0e0b18]/90 border border-white/5 space-y-1.5">
+                <div class="text-sm font-bold text-white">${escapeHtml(t.subject)}</div>
+                <p class="text-xs text-zinc-300 whitespace-pre-line">${escapeHtml(t.message)}</p>
+                ${t.reportedPlayer ? `<div class="text-xs text-rose-300 pt-1 font-mono">Şikayet Edilen: ${escapeHtml(t.reportedPlayer)} ${t.evidence ? `| Kanıt: ${escapeHtml(t.evidence)}` : ""}</div>` : ""}
+                ${t.location ? `<div class="text-xs text-amber-300 pt-1 font-mono">Konum/Bug Yeri: ${escapeHtml(t.location)}</div>` : ""}
+              </div>
+
               ${t.reply ? `
-                <div class="mt-2 p-2.5 rounded-xl bg-purple-950/50 border border-purple-500/25 text-xs text-purple-100">
-                  <span class="font-semibold text-purple-300">Son Yetkili Yanıtı:</span> ${escapeHtml(t.reply)}
+                <div class="p-3 rounded-2xl bg-purple-950/50 border border-purple-500/25 text-xs text-purple-100">
+                  <span class="font-semibold text-purple-300 block mb-0.5">Son Yetkili Yanıtı:</span>
+                  ${escapeHtml(t.reply)}
                 </div>
               ` : ""}
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t border-white/10">
-              <div class="sm:col-span-3">
-                <select id="tckStatus_${escapeHtml(t.id)}" class="w-full px-3 py-2 rounded-xl bg-[#0b0912] border border-purple-500/25 text-xs text-white">
+            <div class="space-y-2.5 pt-3 border-t border-white/10">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="tckStatus_${escapeHtml(t.id)}" class="px-3 py-2 rounded-xl bg-[#0b0912] border border-purple-500/25 text-xs text-white">
                   <option value="Açık" ${t.status === "Açık" ? "selected" : ""}>Açık</option>
                   <option value="İnceleniyor" ${t.status === "İnceleniyor" ? "selected" : ""}>İnceleniyor</option>
                   <option value="Çözüldü" ${t.status === "Çözüldü" ? "selected" : ""}>Çözüldü</option>
                   <option value="Reddedildi" ${t.status === "Reddedildi" ? "selected" : ""}>Reddedildi</option>
                 </select>
-              </div>
-              <div class="sm:col-span-7">
                 <input
                   type="text"
                   id="tckReply_${escapeHtml(t.id)}"
                   value=""
                   placeholder="Yeni yetkili yanıtı yaz..."
-                  class="w-full px-3 py-2 rounded-xl bg-[#0b0912] border border-purple-500/25 text-xs text-white placeholder:text-zinc-600"
+                  class="sm:col-span-2 px-3 py-2 rounded-xl bg-[#0b0912] border border-purple-500/25 text-xs text-white placeholder:text-zinc-600"
                 />
               </div>
-              <div class="sm:col-span-2 flex gap-1.5">
-                <button
-                  type="button"
-                  onclick="saveTicketAdminResponse('${escapeHtml(t.id)}')"
-                  class="flex-1 py-2 px-3 rounded-xl purple-btn text-xs font-semibold text-white cursor-pointer"
-                >
-                  Kaydet
-                </button>
-                <button
-                  type="button"
-                  onclick="deleteTicketAdmin('${escapeHtml(t.id)}')"
-                  title="Sil"
-                  class="py-2 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 cursor-pointer"
-                >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-                  </svg>
-                </button>
+
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(t.createdAt)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="saveTicketAdminResponse('${escapeHtml(t.id)}')"
+                    class="py-2 px-4 rounded-xl purple-btn text-xs font-semibold text-white cursor-pointer"
+                  >
+                    Kaydet
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteTicketAdmin('${escapeHtml(t.id)}')"
+                    title="Sil"
+                    class="py-2 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 cursor-pointer"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         `).join("");
       } else {
         if (!applications.length) {
-          area.innerHTML = `<div class="p-8 text-center text-sm text-zinc-400">Hiç başvuru bulunmuyor.</div>`;
+          area.innerHTML = `<div class="col-span-full bento-card rounded-3xl p-8 text-center text-sm text-zinc-400">Hiç başvuru bulunmuyor.</div>`;
           return;
         }
 
-        area.innerHTML = applications.map(a => `
-          <div class="p-4 rounded-2xl bg-[#151122] border border-purple-500/20 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-mono text-xs font-bold text-purple-300">#${escapeHtml(a.id)}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getCategoryBadgeClass(a.category)}">${escapeHtml(a.category)}</span>
-                <span class="text-xs text-white font-bold">${escapeHtml(a.nick)}</span>
-                <span class="text-xs text-zinc-400">Discord: <span class="text-purple-200">${escapeHtml(a.discord)}</span></span>
-                <span class="text-xs text-zinc-400">Yaş: <span class="text-white">${escapeHtml(a.age)}</span></span>
+        area.innerHTML = applications.map(a => {
+          const igHandle = a.instagram || a.discord || "-";
+          return `
+          <div class="bento-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono text-xs font-bold text-purple-300">#${escapeHtml(a.id)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getCategoryBadgeClass(a.category)}">${escapeHtml(a.category)}</span>
+                  <span class="text-xs text-white font-bold">${escapeHtml(a.nick)}</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getStatusBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getStatusBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
+
+              <div class="p-3.5 rounded-2xl bg-[#0e0b18]/90 border border-white/5 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-3 text-xs text-zinc-300">
+                  <span>Instagram: <strong class="text-purple-200">${escapeHtml(igHandle)}</strong></span>
+                  <span>Yaş: <strong class="text-white">${escapeHtml(a.age)}</strong></span>
+                </div>
+                <p class="text-xs text-zinc-300 whitespace-pre-line pt-1">${escapeHtml(a.notes)}</p>
+                ${a.mediaLink ? `<div class="text-xs font-mono text-purple-300 pt-1">Link: ${escapeHtml(a.mediaLink)}</div>` : ""}
+              </div>
+
+              ${a.reply ? `
+                <div class="p-3 rounded-2xl bg-purple-950/50 border border-purple-500/25 text-xs text-purple-100">
+                  <span class="font-semibold text-purple-300 block mb-0.5">Son Yetkili Notu:</span>
+                  ${escapeHtml(a.reply)}
+                </div>
+              ` : ""}
             </div>
 
-            <p class="text-xs text-zinc-300 whitespace-pre-line">${escapeHtml(a.notes)}</p>
-            ${a.mediaLink ? `<div class="text-xs font-mono text-purple-300">Kanal Linki: ${escapeHtml(a.mediaLink)}</div>` : ""}
-            ${a.reply ? `
-              <div class="p-2.5 rounded-xl bg-purple-950/50 border border-purple-500/25 text-xs text-purple-100">
-                <span class="font-semibold text-purple-300">Son Yetkili Notu:</span> ${escapeHtml(a.reply)}
-              </div>
-            ` : ""}
-
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t border-white/10">
-              <div class="sm:col-span-3">
-                <select id="appStatus_${escapeHtml(a.id)}" class="w-full px-3 py-2 rounded-xl bg-[#0b0912] border border-purple-500/25 text-xs text-white">
+            <div class="space-y-2.5 pt-3 border-t border-white/10">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="appStatus_${escapeHtml(a.id)}" class="px-3 py-2 rounded-xl bg-[#0b0912] border border-purple-500/25 text-xs text-white">
                   <option value="Beklemede" ${a.status === "Beklemede" ? "selected" : ""}>Beklemede</option>
                   <option value="Onaylandı" ${a.status === "Onaylandı" ? "selected" : ""}>Onaylandı</option>
                   <option value="Reddedildi" ${a.status === "Reddedildi" ? "selected" : ""}>Reddedildi</option>
                 </select>
-              </div>
-              <div class="sm:col-span-7">
                 <input
                   type="text"
                   id="appReply_${escapeHtml(a.id)}"
                   value=""
                   placeholder="Yeni başvuru geri dönüşü / not yaz..."
-                  class="w-full px-3 py-2 rounded-xl bg-[#0b0912] border border-purple-500/25 text-xs text-white placeholder:text-zinc-600"
+                  class="sm:col-span-2 px-3 py-2 rounded-xl bg-[#0b0912] border border-purple-500/25 text-xs text-white placeholder:text-zinc-600"
                 />
               </div>
-              <div class="sm:col-span-2 flex gap-1.5">
-                <button
-                  type="button"
-                  onclick="saveAppAdminResponse('${escapeHtml(a.id)}')"
-                  class="flex-1 py-2 px-3 rounded-xl purple-btn text-xs font-semibold text-white cursor-pointer"
-                >
-                  Kaydet
-                </button>
-                <button
-                  type="button"
-                  onclick="deleteAppAdmin('${escapeHtml(a.id)}')"
-                  title="Sil"
-                  class="py-2 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 cursor-pointer"
-                >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-                  </svg>
-                </button>
+
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(a.createdAt)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="saveAppAdminResponse('${escapeHtml(a.id)}')"
+                    class="py-2 px-4 rounded-xl purple-btn text-xs font-semibold text-white cursor-pointer"
+                  >
+                    Kaydet
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteAppAdmin('${escapeHtml(a.id)}')"
+                    title="Sil"
+                    class="py-2 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 cursor-pointer"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        `).join("");
+        `;
+        }).join("");
       }
     }
 
